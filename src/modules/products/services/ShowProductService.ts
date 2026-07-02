@@ -1,0 +1,20 @@
+import { AppDataSource } from "@shared/typeorm/data-source";
+import Product from "../typeorm/entities/Product";
+import AppError from "@shared/errors/AppError";
+
+interface IRequest{
+    id:string;
+}
+
+export default class ShowPrductService{
+    public async execute({id}: IRequest): Promise<Product>{
+        const ProductRepository = AppDataSource.getRepository(Product);
+
+        const product = await ProductRepository.findOneBy({id});
+        if(!product){
+            throw new AppError("Product not found.");
+        }
+
+        return product;
+    }
+}
